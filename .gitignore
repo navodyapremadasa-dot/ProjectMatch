@@ -1,0 +1,14 @@
+﻿node_modules/
+database.sqlite*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.bak
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProjectMatch | Find Your Perfect Team</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">ProjectMatch<span>.</span></a>
+
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#project-hub">Projects</a>
+            <a href="#how-it-works">How It Works</a>
+        </nav>
+
+        <div id="navAuthArea" class="nav-auth-area">
+            <!-- Dynamically populated by app.js: Sign In & Register buttons OR User profile chip & Logout -->
+            <button type="button" id="openLoginBtn" class="nav-text-btn">Sign In</button>
+            <button type="button" id="openRegisterBtn" class="nav-button">Register</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">YOUR PROJECT. YOUR PEOPLE.</p>
+
+            <h1>
+                Great projects begin<br>
+                with the <span>right team.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover like-minded students, match your skills,
+                and build your next great university project together.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#project-hub" class="primary-button">
+                    Find Your Team →
+                </a>
+
+                <a href="#how-it-works" class="secondary-button">
+                    Explore How It Works
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>✓</span> Match by skills
+                <span>✓</span> Discover projects
+                <span>✓</span> Build together
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="section-heading">
+                <p class="eyebrow">BUILT FOR STUDENTS</p>
+                <h2>Everything you need to build a better team.</h2>
+                <p>Turn individual skills into collective success.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h3>Skill-Based Matching</h3>
+                    <p>
+                        Discover potential teammates based on skills,
+                        interests, roles, and availability.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h3>Project Discovery</h3>
+                    <p>
+                        Explore student projects and find opportunities
+                        that fit your interests.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h3>Team Collaboration</h3>
+                    <p>
+                        Invite teammates, build balanced teams,
+                        and identify missing skills.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Interactive Project Hub Section (CRUD & Auth)
+             ========================================== -->
+        <section id="project-hub" class="project-hub">
+            <div class="section-heading">
+                <p class="eyebrow">LIVE DIRECTORY</p>
+                <h2>Explore University Projects</h2>
+                <p>Browse active team openings, search by tech stack, or post your own idea.</p>
+            </div>
+
+            <!-- Controls: Search, Filters, and Add Button -->
+            <div class="hub-controls">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by title, description, or skill..." aria-label="Search projects">
+                </div>
+
+                <div class="filter-group">
+                    <select id="categoryFilter" aria-label="Filter by category">
+                        <option value="All">All Categories</option>
+                        <option value="Web">Web</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="AI/ML">AI/ML</option>
+                        <option value="IoT">IoT</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="All">All Statuses</option>
+                        <option value="Open">Open</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+
+                    <select id="sortBySelect" aria-label="Sort projects">
+                        <option value="newest">Sort: Newest first</option>
+                        <option value="oldest">Sort: Oldest first</option>
+                        <option value="title-asc">Sort: Title A-Z</option>
+                        <option value="title-desc">Sort: Title Z-A</option>
+                        <option value="team-asc">Sort: Team size (smallest first)</option>
+                        <option value="team-desc">Sort: Team size (largest first)</option>
+                    </select>
+
+                    <button type="button" id="openCreateBtn" class="primary-button hub-post-btn">
+                        + Post a Project
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skill Matcher (Core Matching Feature) -->
+            <div class="skill-matcher-card">
+                <div class="matcher-header">
+                    <div class="matcher-title-group">
+                        <span class="matcher-icon">🎯</span>
+                        <div>
+                            <h4>Smart Skill Matcher</h4>
+                            <p>Enter your skills to see which university projects fit your strengths best.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="matcher-input-row">
+                    <div class="matcher-input-wrapper">
+                        <span class="matcher-input-icon">⚡</span>
+                        <input
+                            type="text"
+                            id="studentSkillsInput"
+                            placeholder="e.g. Python, React, UI/UX, SQLite (comma-separated)"
+                            aria-label="Enter your skills"
+                        >
+                    </div>
+                    <div class="matcher-actions">
+                        <button type="button" id="findMatchesBtn" class="primary-button matcher-btn">
+                            Find Matches
+                        </button>
+                        <button type="button" id="clearMatchesBtn" class="secondary-button matcher-clear-btn" hidden>
+                            ✕ Clear Match
+                        </button>
+                    </div>
+                </div>
+                <div id="matcherActiveBanner" class="matcher-active-banner" hidden>
+                    <span>Ranking by skill compatibility for: <strong id="activeSkillsList"></strong></span>
+                </div>
+            </div>
+
+            <!-- Status indicator -->
+            <div class="hub-status-bar">
+                <span id="projectsCount">Loading projects...</span>
+            </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="projectsGrid" class="projects-grid">
+                <!-- Project cards will be rendered dynamically by app.js -->
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-section">
+            <p class="eyebrow">SIMPLE BY DESIGN</p>
+            <h2>From skills to a strong team.</h2>
+            <p>Build your profile, discover compatible teammates,
+                and bring your project idea to life.</p>
+        </section>
+
+        <section id="get-started" class="cta-section">
+            <h2>Your next great project starts here.</h2>
+            <p>Get ready to find the people who make your ideas possible.</p>
+            <a href="#project-hub" class="primary-button">Get Started →</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="logo">ProjectMatch<span>.</span></a>
+        <p>Connecting skills. Building teams. Creating possibilities.</p>
+        <p>© 2026 ProjectMatch</p>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- ==========================================
+         Authentication Modal (Sign In / Register)
+         ========================================== -->
+    <div id="authModal" class="modal-overlay" hidden>
+        <div class="modal-dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <div class="modal-header auth-modal-header">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" id="tabSignIn" class="auth-tab active" role="tab" aria-selected="true" aria-controls="loginFormWrapper">Sign In</button>
+                    <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false" aria-controls="registerFormWrapper">Register</button>
+                </div>
+                <button type="button" id="closeAuthModalBtn" class="modal-close" aria-label="Close authentication modal">&times;</button>
+            </div>
+
+            <!-- Login Form Wrapper -->
+            <div id="loginFormWrapper" class="auth-form-wrapper" role="tabpanel" aria-labelledby="tabSignIn">
+                <form id="loginForm" novalidate>
+                    <div id="loginErrorMessage" class="form-error-banner" hidden></div>
+
+                    <div class="form-group">
+                        <label for="loginEmail">University Email <span class="required">*</span></label>
+                        <input type="email" id="loginEmail" name="email" required placeholder="student@campus.edu" autocomplete="username">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password <span class="required">*</span></label>
+                        <input type="password" id="loginPassword" name="password" required placeholder="••••••••" autocomplete="current-password">
+                    </div>
+
+                    <div class="modal-footer auth-footer">
+                        <p class="auth-switch-text">Don't have an account? <a href="#" id="switchToRegister">Register now</a></p>
+                        <button type="submit" id="submitLoginBtn" class="primary-button">
+                            <span class="btn-text">Sign In</span>
+                            <span class="btn-spinner" hidden>Signing in...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Register Form Wrapper -->
+            <div id="registerFormWrapper" class="auth-form-wrapper" role="tabpanel" aria-labelledby="tabRegister" hidden>
+                <form id="registerForm" novalidate>
+                    <div id="registerErrorMessage" class="form-error-banner" hidden></div>
+
+                    <div class="form-group">
+                        <label for="registerFullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="registerFullName" name="full_name" required minlength="2" maxlength="100" placeholder="e.g. Jane Doe" autocomplete="name">
+                        <small class="field-help">Min. 2 characters, max. 100</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="registerEmail">University Email <span class="required">*</span></label>
+                            <input type="email" id="registerEmail" name="email" required maxlength="100" placeholder="student@campus.edu" autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerStudentIndex">Student Index No. <span class="required">*</span></label>
+                            <input type="text" id="registerStudentIndex" name="student_index" required minlength="3" maxlength="30" placeholder="e.g. EG/2022/1001">
+                            <small class="field-help">3-30 characters</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password <span class="required">*</span></label>
+                        <input type="password" id="registerPassword" name="password" required minlength="8" maxlength="128" placeholder="At least 8 characters" autocomplete="new-password">
+                        <small class="field-help">Min. 8 characters, max. 128</small>
+                    </div>
+
+                    <div class="modal-footer auth-footer">
+                        <p class="auth-switch-text">Already registered? <a href="#" id="switchToLogin">Sign in</a></p>
+                        <button type="submit" id="submitRegisterBtn" class="primary-button">
+                            <span class="btn-text">Create Account</span>
+                            <span class="btn-spinner" hidden>Creating account...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Form Modal (Create / Edit) -->
+    <div id="projectModal" class="modal-overlay" hidden>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h3 id="modalTitle">Post a New Project</h3>
+                <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+
+            <form id="projectForm" novalidate>
+                <div id="formErrorMessage" class="form-error-banner" hidden></div>
+
+                <div class="form-group">
+                    <label for="projectTitle">Project Title <span class="required">*</span></label>
+                    <input type="text" id="projectTitle" name="title" required minlength="3" maxlength="100" placeholder="e.g. Autonomous Campus Delivery Robot">
+                    <small class="field-help">Min. 3 characters, max. 100</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectCategory">Category <span class="required">*</span></label>
+                        <select id="projectCategory" name="category" required>
+                            <option value="Web">Web</option>
+                            <option value="Mobile">Mobile</option>
+                            <option value="AI/ML">AI/ML</option>
+                            <option value="IoT">IoT</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectTeamSize">Team Size Needed <span class="required">*</span></label>
+                        <input type="number" id="projectTeamSize" name="team_size" required min="1" max="20" value="3">
+                        <small class="field-help">Number of students (1-20)</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectEmail">Contact Email <span class="required">*</span></label>
+                        <input type="email" id="projectEmail" name="contact_email" required placeholder="student@university.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectStatus">Recruitment Status <span class="required">*</span></label>
+                        <select id="projectStatus" name="status" required>
+                            <option value="Open">Open (Looking for members)</option>
+                            <option value="Closed">Closed (Team full)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectSkills">Required Skills</label>
+                    <input type="text" id="projectSkills" name="skills" placeholder="e.g. React, Node.js, UI/UX (comma separated)">
+                    <small class="field-help">Separate multiple skills with commas</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDescription">Project Description <span class="required">*</span></label>
+                    <textarea id="projectDescription" name="description" required minlength="10" rows="4" placeholder="Explain what the project is about, the problem it solves, and the roles you need filled..."></textarea>
+                    <small class="field-help">Min. 10 characters</small>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancelModalBtn" class="secondary-button">Cancel</button>
+                    <button type="submit" id="submitProjectBtn" class="primary-button">
+                        <span class="btn-text">Save Project</span>
+                        <span class="btn-spinner" hidden>Saving...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay" hidden>
+        <div class="modal-dialog delete-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+            <div class="modal-header">
+                <h3 id="deleteModalTitle">Delete Project</h3>
+                <button type="button" id="closeDeleteModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to permanently delete <strong id="deleteProjectTitle">this project</strong>?</p>
+                <p class="delete-warning">This action will remove the project and all its required skills from the database.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancelDeleteBtn" class="secondary-button">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="danger-button">Delete Project</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
